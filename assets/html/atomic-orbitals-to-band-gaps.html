@@ -170,6 +170,13 @@
     .lede{font-size:1.14rem}
     math[display="block"]{font-size:1.2rem}
   }
+
+  /* hand-drawn figures */
+  .sketch{display:block;max-width:100%;height:auto;margin:0 auto}
+  .drawn.chain{display:grid;grid-template-columns:auto auto;gap:1.8rem 1.5rem;align-items:center;justify-content:center}
+  .drawn .k{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:.95rem;color:var(--ink);white-space:nowrap}
+  .drawn.pair{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem 4rem}
+  @media (prefers-color-scheme: dark){.sketch{filter:invert(1)}}
 </style>
 </head>
 <body>
@@ -180,45 +187,8 @@
     <h1>Atomic Orbitals to Band Gaps</h1>
   </header>
 
-
-  <figure>
-    <svg viewBox="0 0 900 320" role="img" aria-label="Discrete atomic energy levels splitting through molecule and chain into continuous bands separated by a band gap">
-      <path class="axis" d="M28 290 L28 34"/>
-      <path class="axis" d="M28 34 l-5 9 M28 34 l5 9"/>
-      <text class="lbl" x="12" y="160" transform="rotate(-90 12 160)" text-anchor="middle">Energy</text>
-
-      <g>
-        <path class="lvl" d="M70 232 H150"/>
-        <path class="lvl" d="M70 118 H150"/>
-        <text class="lbl-strong" x="110" y="308" text-anchor="middle">atom</text>
-      </g>
-
-      <g>
-        <path class="hair" d="M150 232 L250 212 M150 232 L250 252 M150 118 L250 98 M150 118 L250 138"/>
-        <path class="lvl" d="M250 212 H330 M250 252 H330 M250 98 H330 M250 138 H330"/>
-        <text class="lbl-strong" x="290" y="308" text-anchor="middle">molecule</text>
-      </g>
-
-      <g>
-        <path class="hair" d="M330 212 L430 196 M330 212 L430 206 M330 212 L430 216 M330 252 L430 230 M330 252 L430 242 M330 252 L430 254 M330 98 L430 82 M330 98 L430 92 M330 98 L430 102 M330 138 L430 116 M330 138 L430 128 M330 138 L430 140"/>
-        <path class="lvl" d="M430 196 H510 M430 206 H510 M430 216 H510 M430 230 H510 M430 242 H510 M430 254 H510 M430 82 H510 M430 92 H510 M430 102 H510 M430 116 H510 M430 128 H510 M430 140 H510"/>
-        <text class="lbl-strong" x="470" y="308" text-anchor="middle">chain</text>
-      </g>
-
-      <path class="hair" d="M510 196 L610 190 M510 254 L610 262 M510 82 L610 76 M510 140 L610 148"/>
-
-      <g>
-        <rect class="fill-pos" x="610" y="190" width="230" height="72" rx="3"/>
-        <rect x="610" y="190" width="230" height="72" rx="3" fill="none" stroke="var(--pos)" stroke-width="1.5"/>
-        <rect x="610" y="76" width="230" height="72" rx="3" fill="none" stroke="var(--ink-soft)" stroke-width="1.5" stroke-dasharray="6 4"/>
-        <text class="lbl-strong" x="725" y="308" text-anchor="middle">crystal</text>
-        <text class="lbl lbl-pos" x="725" y="232" text-anchor="middle" style="font-weight:600">occupied band</text>
-        <text class="lbl" x="725" y="118" text-anchor="middle" style="font-weight:600">unoccupied band</text>
-        <path class="arrow" d="M868 148 L868 190" stroke="var(--neg)"/>
-        <path class="arrow" d="M868 148 l-4 8 M868 148 l4 8 M868 190 l-4 -8 M868 190 l4 -8" stroke="var(--neg)"/>
-        <text class="lbl lbl-neg" x="878" y="173" style="font-weight:600">band gap</text>
-      </g>
-    </svg>
+  <figure class="drawn">
+    <img class="sketch" src="../img/atomic-orbitals/energy-levels.png" width="540" height="367" alt="Energy levels from atom to crystal">
   </figure>
 
   <p class="lede">Starting from the intuitions of quantum mechanics and phase overlap, this article aims to build the connection between the modelling of a discrete molecule and that of a periodic crystal.</p>
@@ -307,28 +277,6 @@
 
   <p>A consequence of the properties being entwined in the wave function is that certain properties are correlated, an example being position and momentum, and the more precisely we know one property the less precisely we can know about the other. In terms of the probability distributions, if reduce the width of the distribution of one property, the other must broaden. This is Heisenberg's uncertainty principle.</p>
 
-  <figure>
-    <svg viewBox="0 0 900 240" role="img" aria-label="Narrow position distribution paired with a broad momentum distribution">
-      <g>
-        <path class="hair" d="M50 150 H400"/>
-        <path class="fill-pos" d="M170 150 C 196 150, 190 62, 225 62 C 260 62, 254 150, 280 150 Z"/>
-        <path class="curve-pos" d="M170 150 C 196 150, 190 62, 225 62 C 260 62, 254 150, 280 150"/>
-        <text class="lbl lbl-pos" x="225" y="176" text-anchor="middle" style="font-weight:600">position</text>
-        <text class="lbl" x="225" y="196" text-anchor="middle">known sharply</text>
-      </g>
-      <g>
-        <path class="hair" d="M500 150 H860"/>
-        <path class="fill-neg" d="M540 150 C 620 150, 600 100, 680 100 C 760 100, 740 150, 820 150 Z"/>
-        <path d="M540 150 C 620 150, 600 100, 680 100 C 760 100, 740 150, 820 150" fill="none" stroke="var(--neg)" stroke-width="2"/>
-        <text class="lbl lbl-neg" x="680" y="176" text-anchor="middle" style="font-weight:600">momentum</text>
-        <text class="lbl" x="680" y="196" text-anchor="middle">spread wide</text>
-      </g>
-      <path class="arrow" d="M412 112 L488 112" stroke="var(--ink-soft)"/>
-      <path class="arrow" d="M488 112 l-9 -4 M488 112 l-9 4 M412 112 l9 -4 M412 112 l9 4" stroke="var(--ink-soft)"/>
-      <text class="lbl" x="450" y="100" text-anchor="middle">&#916;x &#916;p &#8805; &#8463;/2</text>
-    </svg>
-  </figure>
-
   <p>To emphasise, all of this derives from assuming the wave-like nature of particles and behaviour like the uncertainty principle are consequences of the math that captures this perspective. However, it is important to keep in mind this behaviour has been experimentally demonstrated.</p>
 
   <p>Finally, we come to Schrödinger's wave equation. The importance of this equation is that it tells us how to identify valid wave functions of a particle. Simply they must satisfy the equation which states the Hamiltonian operator applied to the wave function must be equal to multiplying the wave function by the energy.</p>
@@ -378,164 +326,28 @@
 
   <p>One aspect we need to consider when combining orbitals is the wave-like nature and if the orbitals combine in phase, leading to constructive overlap (amplitudes add), or if combine out-of-phase, leading to destructive overlap (amplitudes subtract). The in-phase case leads to the electron delocalising across both atoms represented by the position probability being positive over the atoms, whereas the out-of-phase case leads to a 'node' (i.e. zero probability point).</p>
 
-  <figure>
-    <svg viewBox="0 0 900 400" role="img" aria-label="Two atomic orbitals combining in phase to give a bonding orbital and out of phase to give an antibonding orbital with a node, shown with the resulting energy level diagram">
-      <g>
-        <circle class="lobe-pos" cx="80" cy="96" r="34"/>
-        <circle class="lobe-pos" cx="196" cy="96" r="34"/>
-        <text class="lbl" x="138" y="101" text-anchor="middle" style="font-size:20px">+</text>
-        <path class="arrow" d="M246 96 L296 96" stroke="var(--ink-soft)"/>
-        <path class="arrow" d="M296 96 l-9 -4 M296 96 l-9 4" stroke="var(--ink-soft)"/>
-        <path class="lobe-pos" d="M330 96 C 330 52, 380 44, 424 44 C 468 44, 518 52, 518 96 C 518 140, 468 148, 424 148 C 380 148, 330 140, 330 96 Z"/>
-        <text class="lbl-strong" x="424" y="101" text-anchor="middle" fill="var(--pos)">no node</text>
-        <text class="lbl" x="424" y="180" text-anchor="middle">in phase &#183; amplitudes add &#183; electron delocalised over both atoms</text>
-      </g>
-
-      <g>
-        <circle class="lobe-pos" cx="80" cy="290" r="34"/>
-        <circle class="lobe-neg" cx="196" cy="290" r="34"/>
-        <text class="lbl" x="138" y="295" text-anchor="middle" style="font-size:20px">+</text>
-        <path class="arrow" d="M246 290 L296 290" stroke="var(--ink-soft)"/>
-        <path class="arrow" d="M296 290 l-9 -4 M296 290 l-9 4" stroke="var(--ink-soft)"/>
-        <path class="lobe-pos" d="M330 290 C 330 250, 366 240, 400 240 C 414 240, 420 262, 420 290 C 420 318, 414 340, 400 340 C 366 340, 330 330, 330 290 Z"/>
-        <path class="lobe-neg" d="M518 290 C 518 250, 482 240, 448 240 C 434 240, 428 262, 428 290 C 428 318, 434 340, 448 340 C 482 340, 518 330, 518 290 Z"/>
-        <path class="node" d="M424 226 L424 354"/>
-        <text class="lbl-strong" x="424" y="216" text-anchor="middle" fill="var(--neg)">node</text>
-        <text class="lbl" x="424" y="374" text-anchor="middle">out of phase &#183; amplitudes subtract &#183; zero probability at the node</text>
-      </g>
-
-      <g transform="translate(40,0)">
-        <path class="axis" d="M600 350 L600 40"/>
-        <path class="axis" d="M600 40 l-5 9 M600 40 l5 9"/>
-        <text class="lbl" x="584" y="195" transform="rotate(-90 584 195)" text-anchor="middle">Energy</text>
-        <path class="lvl" d="M624 195 H676"/>
-        <path class="lvl" d="M804 195 H856"/>
-        <path class="lvl" d="M714 290 H766" stroke="var(--pos)"/>
-        <path class="lvl" d="M714 100 H766" stroke="var(--neg)"/>
-        <path class="hair" d="M676 195 L714 290 M676 195 L714 100 M804 195 L766 290 M804 195 L766 100"/>
-        <text class="lbl" x="650" y="186" text-anchor="middle">AO</text>
-        <text class="lbl" x="830" y="186" text-anchor="middle">AO</text>
-        <text class="lbl lbl-pos" x="740" y="312" text-anchor="middle" style="font-weight:600">in phase</text>
-        <text class="lbl lbl-neg" x="740" y="92" text-anchor="middle" style="font-weight:600">out of phase</text>
-      </g>
-    </svg>
+  <figure class="drawn pair">
+    <div><img class="sketch" src="../img/atomic-orbitals/overlap-out-of-phase.png" width="237" height="389" alt="Out-of-phase orbital overlap"></div>
+    <div><img class="sketch" src="../img/atomic-orbitals/overlap-in-phase.png" width="210" height="390" alt="In-phase orbital overlap"></div>
   </figure>
 
   <p>Remembering that the position and momentum are related by the uncertainty principle, electrons being more localised to a specific region means their momentum must increase, leading to higher kinetic energy. Therefore, nodes lead to higher energy states.</p>
 
-  <figure>
-    <svg viewBox="0 0 900 340" role="img" aria-label="A chain of orbitals shown at three k-points, with the number of nodes and the energy increasing together">
-      <path class="axis" d="M46 300 L46 40"/>
-      <path class="axis" d="M46 40 l-5 9 M46 40 l5 9"/>
-      <text class="lbl" x="30" y="170" transform="rotate(-90 30 170)" text-anchor="middle">Energy</text>
+  <p>This idea goes all the way to the solid state where we have essentially infinite combinations of orbitals. However, rather than talking about individual combinations, we instead have continuous energy 'bands' which are parameterised by a k-point that indexes the combination. The energy thus becomes a function of this k-point. For organic materials the energy typically varies slowly with the k-point value and hence we can get accurate energies by evaluating a small number of k-points. The commonly reported 'band gap' is the energy between the highest occupied and lowest unoccupied bands when we fill the bands with the available electrons (from the atomic orbitals).</p>
 
-      <g>
-        <circle class="lobe-pos" cx="130" cy="70" r="22"/>
-        <circle class="lobe-neg" cx="200" cy="70" r="22"/>
-        <circle class="lobe-pos" cx="270" cy="70" r="22"/>
-        <circle class="lobe-neg" cx="340" cy="70" r="22"/>
-        <circle class="lobe-pos" cx="410" cy="70" r="22"/>
-        <circle class="lobe-neg" cx="480" cy="70" r="22"/>
-        <path class="node" d="M165 40 V100 M235 40 V100 M305 40 V100 M375 40 V100 M445 40 V100"/>
-        <text class="lbl-strong" x="560" y="66">k = &#960;/a</text>
-        <text class="lbl" x="560" y="84">every overlap out of phase &#8212; 5 nodes</text>
-      </g>
-
-      <g>
-        <circle class="lobe-pos" cx="130" cy="180" r="22"/>
-        <circle class="lobe-pos" cx="200" cy="180" r="22"/>
-        <circle class="lobe-neg" cx="270" cy="180" r="22"/>
-        <circle class="lobe-neg" cx="340" cy="180" r="22"/>
-        <circle class="lobe-pos" cx="410" cy="180" r="22"/>
-        <circle class="lobe-pos" cx="480" cy="180" r="22"/>
-        <path class="node" d="M235 150 V210 M375 150 V210"/>
-        <text class="lbl-strong" x="560" y="176">intermediate k</text>
-        <text class="lbl" x="560" y="194">2 nodes</text>
-      </g>
-
-      <g>
-        <circle class="lobe-pos" cx="130" cy="290" r="22"/>
-        <circle class="lobe-pos" cx="200" cy="290" r="22"/>
-        <circle class="lobe-pos" cx="270" cy="290" r="22"/>
-        <circle class="lobe-pos" cx="340" cy="290" r="22"/>
-        <circle class="lobe-pos" cx="410" cy="290" r="22"/>
-        <circle class="lobe-pos" cx="480" cy="290" r="22"/>
-        <text class="lbl-strong" x="560" y="286">k = 0</text>
-        <text class="lbl" x="560" y="304">every overlap in phase &#8212; no nodes</text>
-      </g>
-    </svg>
+  <figure class="drawn chain">
+    <img class="sketch" src="../img/atomic-orbitals/chain-k-0.png" width="286" height="152" alt="Orbital chain at k = 0">
+    <p class="k">k = 0</p>
+    <img class="sketch" src="../img/atomic-orbitals/chain-k-pi-2a.png" width="279" height="150" alt="Orbital chain at k = π/2a">
+    <p class="k">k = &#960;/2a</p>
+    <img class="sketch" src="../img/atomic-orbitals/chain-k-pi-a.png" width="250" height="175" alt="Orbital chain at k = π/a">
+    <p class="k">k = &#960;/a</p>
   </figure>
 
-  <p>This idea goes all the way to the solid state where we have essentially infinite combinations of orbitals. However, rather than talking about individual combinations, we instead have continuous energy 'bands' which are parameterised by a k-point that indexes the combination. The energy thus becomes a function of this k-point. Fortunately, the energy typically varies slowly with the k-point value (for organic materials) and hence we can get accurate energies by evaluating a small number of k-points. The commonly reported 'band gap' is the energy between the highest occupied and lowest unoccupied bands when we fill the bands with the available electrons (from the atomic orbitals).</p>
+  <p>A related concept to this periodicity of the electronic structure is the periodic motion of atoms in a crystal. We know that atoms cannot be at rest and so must be in constant motion, this is the zero-point energy. These motions can, similar to the electronic orbitals, be in-phase or out-of-phase with neighbouring atoms. Therefore, applying the same idea we end up with phonon bands, which describe the energy of the atomic motions in solids and is also parameterised by a k-value, though it is typically denoted q. Moreover, vibrations that constrain the atoms tighter, have higher zero-point energy by the same reasoning above</p>
 
-  <figure>
-    <svg viewBox="0 0 900 340" role="img" aria-label="Band structure showing an occupied band, an empty band, and the band gap between them as a function of k">
-      <path class="axis" d="M90 300 L90 30"/>
-      <path class="axis" d="M90 300 L820 300"/>
-      <path class="axis" d="M90 30 l-5 9 M90 30 l5 9"/>
-      <text class="lbl" x="70" y="165" transform="rotate(-90 70 165)" text-anchor="middle">Energy</text>
-      <text class="lbl-strong" x="90" y="326" text-anchor="middle">k = 0</text>
-      <text class="lbl-strong" x="640" y="326" text-anchor="middle">k = &#960;/a</text>
-      <path class="hair" d="M640 300 V30"/>
-
-      <path class="curve-pos" d="M90 250 C 230 250, 300 212, 380 196 C 460 180, 560 172, 640 170"/>
-      <path class="fill-pos" d="M90 250 C 230 250, 300 212, 380 196 C 460 180, 560 172, 640 170 L640 300 L90 300 Z"/>
-      <text class="lbl lbl-pos" x="360" y="240" style="font-weight:600">highest occupied band</text>
-
-      <path d="M90 68 C 230 68, 300 82, 380 92 C 460 102, 560 108, 640 110" fill="none" stroke="var(--ink-soft)" stroke-width="2" stroke-dasharray="6 4"/>
-      <text class="lbl" x="360" y="62" style="font-weight:600">lowest unoccupied band</text>
-
-      <path class="arrow" d="M700 110 L700 170" stroke="var(--neg)"/>
-      <path class="arrow" d="M700 110 l-4 9 M700 110 l4 9 M700 170 l-4 -9 M700 170 l4 -9" stroke="var(--neg)"/>
-      <text class="lbl lbl-neg" x="712" y="145" style="font-weight:600">band gap</text>
-
-      <g fill="var(--ink)">
-        <circle cx="90" cy="250" r="4"/><circle cx="273" cy="222" r="4"/><circle cx="457" cy="181" r="4"/><circle cx="640" cy="170" r="4"/>
-      </g>
-      <text class="lbl" x="300" y="288" text-anchor="middle">a handful of sampled k-points is enough when the band is this flat</text>
-    </svg>
-  </figure>
-
-  <p>Note that this is referring to the periodicity of the electronic structure. A related concept is the motion of atoms.</p>
-
-  <p>We know that atoms cannot be at rest and so must be in constant motion, this is the zero-point energy. These motions can, similar to the electronic orbitals, be in-phase or out-of-phase with neighbouring atoms. Therefore, applying the same idea we end up with phonon bands (also called dispersion), which describe the energy of the atomic motions in solids and is also parameterised by a k-value, though it is typically denoted q. Moreover, vibrations that constrain the atoms tighter, have higher zero-point energy by the same reasoning above</p>
-
-  <figure>
-    <svg viewBox="0 0 900 330" role="img" aria-label="Neighbouring atoms displacing in phase and out of phase, and the resulting phonon dispersion with acoustic and optical branches">
-      <g>
-        <text class="lbl-strong" x="60" y="34">in phase</text>
-        <g fill="var(--ink)">
-          <circle cx="70" cy="80" r="10"/><circle cx="140" cy="80" r="10"/><circle cx="210" cy="80" r="10"/><circle cx="280" cy="80" r="10"/><circle cx="350" cy="80" r="10"/>
-        </g>
-        <path class="arrow" d="M70 100 L70 124 M140 100 L140 124 M210 100 L210 124 M280 100 L280 124 M350 100 L350 124" stroke="var(--pos)"/>
-        <path class="arrow" d="M70 124 l-4 -8 M70 124 l4 -8 M140 124 l-4 -8 M140 124 l4 -8 M210 124 l-4 -8 M210 124 l4 -8 M280 124 l-4 -8 M280 124 l4 -8 M350 124 l-4 -8 M350 124 l4 -8" stroke="var(--pos)"/>
-        <text class="lbl" x="60" y="152">neighbours move together &#8212; low energy</text>
-      </g>
-      <g>
-        <text class="lbl-strong" x="60" y="212">out of phase</text>
-        <g fill="var(--ink)">
-          <circle cx="70" cy="258" r="10"/><circle cx="140" cy="258" r="10"/><circle cx="210" cy="258" r="10"/><circle cx="280" cy="258" r="10"/><circle cx="350" cy="258" r="10"/>
-        </g>
-        <path class="arrow" d="M70 278 L70 302 M210 278 L210 302 M350 278 L350 302" stroke="var(--neg)"/>
-        <path class="arrow" d="M70 302 l-4 -8 M70 302 l4 -8 M210 302 l-4 -8 M210 302 l4 -8 M350 302 l-4 -8 M350 302 l4 -8" stroke="var(--neg)"/>
-        <path class="arrow" d="M140 238 L140 214 M280 238 L280 214" stroke="var(--neg)"/>
-        <path class="arrow" d="M140 214 l-4 8 M140 214 l4 8 M280 214 l-4 8 M280 214 l4 8" stroke="var(--neg)"/>
-        <text class="lbl" x="60" y="326">neighbours oppose each other &#8212; high energy</text>
-      </g>
-
-      <!-- <g>
-        <path class="axis" d="M500 290 L500 30"/>
-        <path class="axis" d="M500 290 L860 290"/>
-        <path class="axis" d="M500 30 l-5 9 M500 30 l5 9"/>
-        <text class="lbl" x="482" y="160" transform="rotate(-90 482 160)" text-anchor="middle">Energy</text>
-        <text class="lbl-strong" x="500" y="316" text-anchor="middle">q = 0</text>
-        <text class="lbl-strong" x="840" y="316" text-anchor="middle">q = &#960;/a</text>
-        <path d="M500 70 C 600 74, 700 82, 840 86" fill="none" stroke="var(--neg)" stroke-width="2"/>
-        <path d="M500 290 C 580 240, 660 176, 840 150" fill="none" stroke="var(--pos)" stroke-width="2"/>
-        <text class="lbl lbl-neg" x="620" y="62" style="font-weight:600">optical branch</text>
-        <text class="lbl lbl-pos" x="612" y="220" style="font-weight:600">acoustic branch</text>
-      </g> -->
-    </svg>
+  <figure class="drawn">
+    <img class="sketch" src="../img/atomic-orbitals/atomic-motion.png" width="380" height="209" alt="In-phase and out-of-phase atomic motion">
   </figure>
 
   <footer>
